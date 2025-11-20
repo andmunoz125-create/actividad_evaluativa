@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Gestor de Instalaciones y Cursos</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
+    h1 { margin-bottom: 5px; }
+    .card {
+      background:#b5f005 ;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    label { display: block; margin-top: 8px; }
+    input, select {
+      padding: 6px;
+      width: 100%;
+      margin-top: 3px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #b5f005;
+      border: none;
+      color: rgb(223, 13, 13);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lista {
+      background: #b5f005;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .item {
+      padding: 8px;
+      background: #b5f005;
+      margin-bottom: 6px;
+      border-radius: 5px;
+      border: 1px solid #0548f0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Gestor de Instalaciones y Cursos</h1>
+  <p>Sistema simple para administrar instalaciones y cursos.</p>
+
+  <!-- FORMULARIO INSTALACIONES -->
+  <div class="card">
+    <h2>Registrar Instalación</h2>
+    <label>Nombre de la instalación:</label>
+    <input id="instNombre" type="text">
+
+    <label>Ubicación:</label>
+    <input id="instUbicacion" type="text">
+
+    <button onclick="agregarInstalacion()">Guardar instalación</button>
+  </div>
+
+  <!-- LISTA INSTALACIONES -->
+  <div class="card">
+    <h2>Lista de Instalaciones</h2>
+    <div id="listaInstalaciones" class="lista"></div>
+  </div>
+
+  <!-- FORMULARIO CURSOS -->
+  <div class="card">
+    <h2>Registrar Curso</h2>
+    <label>Código del curso:</label>
+    <input id="cursoCodigo" type="text">
+
+    <label>Nombre del curso:</label>
+    <input id="cursoNombre" type="text">
+
+    <label>Instalación asignada:</label>
+    <select id="cursoInstalacion"></select>
+
+    <button onclick="agregarCurso()">Guardar curso</button>
+  </div>
+
+  <!-- LISTA CURSOS -->
+  <div class="card">
+    <h2>Lista de Cursos</h2>
+    <div id="listaCursos" class="lista"></div>
+  </div>
+
+  <script>
+    let instalaciones = [];
+    let cursos = [];
+
+    function renderInstalaciones() {
+      const cont = document.getElementById("listaInstalaciones");
+      const sel = document.getElementById("cursoInstalacion");
+      cont.innerHTML = "";
+      sel.innerHTML = "<option value=''>Seleccione una instalación</option>";
+
+      instalaciones.forEach(i => {
+        cont.innerHTML += `<div class="item"><strong>${i.nombre}</strong><br>Ubicación: ${i.ubicacion}</div>`;
+        sel.innerHTML += `<option value="${i.nombre}">${i.nombre}</option>`;
+      });
+    }
+
+    function renderCursos() {
+      const cont = document.getElementById("listaCursos");
+      cont.innerHTML = "";
+      cursos.forEach(c => {
+        cont.innerHTML += `<div class="item"><strong>${c.codigo} - ${c.nombre}</strong><br>Instalación: ${c.instalacion}</div>`;
+      });
+    }
+
+    function agregarInstalacion() {
+      const nombre = document.getElementById("instNombre").value;
+      const ubicacion = document.getElementById("instUbicacion").value;
+      if (!nombre) return alert("Debe ingresar un nombre.");
+
+      instalaciones.push({ nombre, ubicacion });
+      renderInstalaciones();
+
+      document.getElementById("instNombre").value = "";
+      document.getElementById("instUbicacion").value = "";
+    }
+
+    function agregarCurso() {
+      const codigo = document.getElementById("cursoCodigo").value;
+      const nombre = document.getElementById("cursoNombre").value;
+      const inst = document.getElementById("cursoInstalacion").value;
+
+      if (!codigo || !nombre) return alert("Complete código y nombre del curso.");
+
+      cursos.push({ codigo, nombre, instalacion: inst || "Sin asignar" });
+      renderCursos();
+
+      document.getElementById("cursoCodigo").value = "";
+      document.getElementById("cursoNombre").value = "";
+      document.getElementById("cursoInstalacion").value = "";
+    }
+  </script>
+
+  <br><hr><br>
+
+  <p style="text-align:center; color:#2b7cff; font-weight:bold;">
+    Proyecto desarrollado por: <br>
+    **Andrés Geovanny Muñoz Benavides**
+  </p>
+
+</body>
+</html>
